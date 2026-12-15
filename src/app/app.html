@@ -1,0 +1,46 @@
+<main class="container">
+  <header class="header">
+    <h1>Hello, {{ title() }}</h1>
+    <p>A simple working Angular application with signals.</p>
+  </header>
+
+  <section class="card">
+    <h2>Counter</h2>
+    <p class="count" data-testid="count">{{ count() }}</p>
+    <div class="actions">
+      <button type="button" (click)="decrement()">-</button>
+      <button type="button" (click)="reset()">Reset</button>
+      <button type="button" (click)="increment()">+</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Simple Checklist</h2>
+    <form class="task-form" (ngSubmit)="addTask()">
+      <input
+        type="text"
+        name="task"
+        aria-label="New task"
+        placeholder="Add a new item..."
+        [ngModel]="newTask()"
+        (ngModelChange)="newTask.set($event)"
+      />
+      <button type="submit">Add</button>
+    </form>
+
+    @if (tasks().length === 0) {
+      <p class="empty">No items yet.</p>
+    } @else {
+      <ul class="task-list">
+        @for (task of tasks(); track $index) {
+          <li>
+            <span>{{ task }}</span>
+            <button type="button" class="remove" (click)="removeTask($index)">
+              Remove
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</main>
