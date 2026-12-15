@@ -1,0 +1,21 @@
+name: Build My Angular App
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-angular-app:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.1.0
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+      - name: Install Dependencies
+        run: npm install
+      - name: Build Angular App
+        run: npm run build
